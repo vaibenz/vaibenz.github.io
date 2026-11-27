@@ -3,30 +3,19 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#0C8A68" />
+<meta name="theme-color" content="#04050D" />
 <title>Vaibhav Peddakadapa</title>
 <meta name="description" content="Vaibhav Peddakadapa, Computer Engineering at NTU Singapore. Distributed systems, low latency engines and fintech." />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg: #F3F6F9; --card: #FFFFFF; --ink: #16243A; --muted: #5A6A7E;
-    --line: #E1E7EE; --accent: #0C8A68; --accent-soft: #E3F4EE;
-    --shadow: 0 1px 2px rgba(22,36,58,.04), 0 12px 32px rgba(22,36,58,.06);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0E1621; --card: #152131; --ink: #E7EDF4; --muted: #93A3B6;
-      --line: #23334A; --accent: #34C79B; --accent-soft: #163A32;
-      --shadow: 0 12px 32px rgba(0,0,0,.35);
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0E1621; --card: #152131; --ink: #E7EDF4; --muted: #93A3B6;
-    --line: #23334A; --accent: #34C79B; --accent-soft: #163A32;
-    --shadow: 0 12px 32px rgba(0,0,0,.35);
+    --bg: #04050D; --card: rgba(13,16,38,.62); --ink: #E9ECFF; --muted: #9BA4CC;
+    --line: rgba(150,160,255,.14); --accent: #A78BFA; --accent2: #5EE7FF; --accent-soft: rgba(167,139,250,.14);
+    --glow: 0 0 0 1px rgba(167,139,250,.10), 0 20px 60px rgba(76,29,149,.25);
+    --shadow: var(--glow); color-scheme: dark;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -147,6 +136,47 @@
 
   footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: .82rem; color: var(--muted); }
 
+  /* ---------- Intergalactic theme ---------- */
+  body {
+    background: radial-gradient(1200px 700px at 85% -10%, rgba(124,58,237,.28), transparent 60%),
+                radial-gradient(900px 600px at -10% 30%, rgba(14,165,233,.18), transparent 60%),
+                radial-gradient(800px 500px at 60% 110%, rgba(236,72,153,.16), transparent 60%),
+                var(--bg);
+    background-attachment: fixed;
+  }
+  #space { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+  .side, main { backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); }
+  h1, h2, .sec-head h3 { font-family: "Space Grotesk", "Manrope", sans-serif; }
+  h1 { background: linear-gradient(90deg, #fff 0%, var(--accent) 45%, var(--accent2) 100%);
+       -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sec-head h3 { letter-spacing: .01em; }
+  .sec-head h3::before { content: "✦ "; color: var(--accent2); font-size: .8em; vertical-align: .1em; }
+  .sec-head::after { background: linear-gradient(90deg, var(--accent), transparent); opacity: .5; }
+  .avatar { background: conic-gradient(from 0deg, var(--accent), var(--accent2), #F472B6, var(--accent)); animation: orbit 8s linear infinite;
+    box-shadow: 0 0 40px rgba(167,139,250,.45); }
+  .avatar-inner { animation: orbit 8s linear infinite reverse; border-color: #0B0E24; }
+  @keyframes orbit { to { transform: rotate(360deg); } }
+  .pill { background: linear-gradient(90deg, rgba(167,139,250,.18), rgba(94,231,255,.14)); border: 1px solid var(--line); }
+  .ico { background: rgba(167,139,250,.10); color: var(--accent2); border: 1px solid var(--line); }
+  .links a:hover { background: rgba(167,139,250,.08); }
+  .live { background: var(--accent2); box-shadow: 0 0 0 4px rgba(94,231,255,.15), 0 0 12px var(--accent2); }
+  .fact { background: rgba(94,231,255,.05); border: 1px solid var(--line); }
+  .fact strong, .ranked li::before { color: var(--accent2); }
+  .spark path { stroke: url(#sparkGrad); stroke: var(--accent2); filter: drop-shadow(0 0 6px var(--accent2)); }
+  .spark circle { fill: var(--accent2); }
+  .dot { background: var(--accent2); box-shadow: 0 0 0 4px #090B1E, 0 0 12px var(--accent2); }
+  .news { border-left-color: var(--accent2); background: rgba(255,255,255,.015); }
+  .strip { background: rgba(255,255,255,.03); border: 1px solid var(--line); }
+  .proj { background: rgba(255,255,255,.02); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+  .proj:hover { transform: translateY(-4px); border-color: rgba(167,139,250,.5);
+    box-shadow: 0 0 0 1px rgba(167,139,250,.25), 0 18px 40px rgba(76,29,149,.35); }
+  .tags span { background: rgba(94,231,255,.08); color: #CFF7FF; border: 1px solid rgba(94,231,255,.18); }
+  .filters button[aria-pressed="true"] { background: linear-gradient(90deg, var(--accent), #7C3AED); border-color: transparent; box-shadow: 0 0 18px rgba(167,139,250,.45); }
+  .certs li { background: rgba(255,255,255,.02); }
+  a { color: var(--accent2); }
+  ::selection { background: rgba(167,139,250,.4); }
+  @media (prefers-reduced-motion: reduce) { .avatar, .avatar-inner { animation: none; } }
+
   @media (prefers-reduced-motion: reduce) {
     .spark path { animation: none; stroke-dashoffset: 0; }
     .spark circle { animation: none; opacity: 1; }
@@ -168,6 +198,7 @@
 </style>
 </head>
 <body>
+<canvas id="space" aria-hidden="true"></canvas>
 <div class="shell">
 
   <aside class="side">
@@ -209,7 +240,7 @@
 
     <div class="bio">
       <p>Vaibhav is a Year 2 Computer Engineering undergraduate at <a href="https://www.ntu.edu.sg" target="_blank" rel="noopener">Nanyang Technological University</a>. He builds systems from scratch, from distributed databases and network servers to low latency trading engines, and is drawn to problems where technology meets finance. He holds the <a href="https://www.ntu.edu.sg" target="_blank" rel="noopener">NTU-Google Career Certificate Scholarship</a> and the <a href="https://aws.amazon.com" target="_blank" rel="noopener">AWS AI &amp; ML Scholarship</a>, and also writes in his spare time.</p>
-      <p>He was a Software Engineer Intern at <a href="https://www.tata.com" target="_blank" rel="noopener">Tata Group</a>, where he became the first Tata Group intern from Singapore to complete an overseas placement, working in the <a href="https://www.singaporeair.com" target="_blank" rel="noopener">Singapore Airlines</a> Offshore Delivery Centre. Before university, he served with the 1st Battalion Singapore Guards, where his platoon was named Best Platoon in Battalion.</p>
+      <p>He was a Software Engineer Intern at <a href="https://www.tata.com" target="_blank" rel="noopener">Tata Group</a>, working in the <a href="https://www.singaporeair.com" target="_blank" rel="noopener">Singapore Airlines</a> Offshore Delivery Centre. Before university, he served with the 1st Battalion Singapore Guards, where his platoon was named Best Platoon in Battalion.</p>
     </div>
 
     <section aria-labelledby="news">
@@ -218,7 +249,7 @@
         <ol>
           <li><span class="dot"></span><span class="date">Oct ’26</span><p>Wrapped up <strong>NTU PEAK</strong> with Monee, presenting our team's solution for sustainable financing access for SMEs in Southeast Asia to C-suite leaders.</p></li>
           <li><span class="dot"></span><span class="date">Aug ’26</span><p>Selected for the <strong>NTU PEAK Programme</strong>, taking on a business challenge with Monee as a Student Consultant.</p></li>
-          <li><span class="dot"></span><span class="date">Jul ’26</span><p>Completed my internship at <a href="https://www.tata.com" target="_blank" rel="noopener">Tata Group</a>, the first Tata Group intern from Singapore to complete an overseas placement.</p></li>
+          <li><span class="dot"></span><span class="date">Jul ’26</span><p>Completed my internship at <a href="https://www.tata.com" target="_blank" rel="noopener">Tata Group</a>.</p></li>
           <li><span class="dot"></span><span class="date">May ’26</span><p>Started as a Software Engineer Intern in the <strong>Singapore Airlines Offshore Delivery Centre</strong> at Tata Group.</p></li>
           <li><span class="dot"></span><span class="date">Aug ’25</span><p>Began Computer Engineering at <a href="https://www.ntu.edu.sg" target="_blank" rel="noopener">NTU</a>.</p></li>
           <li><span class="dot"></span><span class="date">Nov ’24</span><p>Completed National Service with the 1st Battalion Singapore Guards, after training with the <strong>US Marine Corps</strong> at Camp Pendleton and evaluations in Brunei and Australia.</p></li>
@@ -329,6 +360,45 @@
     btns.forEach(x => x.setAttribute('aria-pressed', x === b));
     cards.forEach(c => { c.hidden = b.dataset.f !== 'all' && !c.dataset.cat.includes(b.dataset.f); });
   }));
+
+  // Starfield with twinkle, slow drift and the odd shooting star
+  (() => {
+    const c = document.getElementById('space'), x = c.getContext('2d');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W, H, stars = [], shots = [], dpr = Math.min(devicePixelRatio || 1, 2);
+    const hues = ['255,255,255', '200,190,255', '170,235,255', '255,210,240'];
+    function size() {
+      W = c.width = innerWidth * dpr; H = c.height = innerHeight * dpr;
+      c.style.width = innerWidth + 'px'; c.style.height = innerHeight + 'px';
+      const n = Math.round(innerWidth * innerHeight / 2600);
+      stars = Array.from({ length: n }, () => ({
+        x: Math.random() * W, y: Math.random() * H, r: (Math.random() ** 3 * 1.6 + .3) * dpr,
+        a: Math.random(), s: .004 + Math.random() * .012, z: .2 + Math.random() * .8,
+        h: hues[Math.random() * hues.length | 0] }));
+    }
+    function frame() {
+      x.clearRect(0, 0, W, H);
+      const off = scrollY * dpr;
+      for (const s of stars) {
+        s.a += s.s; const tw = .45 + .55 * Math.abs(Math.sin(s.a));
+        const y = ((s.y - off * s.z * .15) % H + H) % H;
+        x.beginPath(); x.arc(s.x, y, s.r, 0, 6.283);
+        x.fillStyle = `rgba(${s.h},${tw})`; x.fill();
+        if (s.r > 1.4 * dpr) { x.fillStyle = `rgba(${s.h},${tw * .12})`; x.beginPath(); x.arc(s.x, y, s.r * 4, 0, 6.283); x.fill(); }
+      }
+      if (Math.random() < .004 && shots.length < 2)
+        shots.push({ x: Math.random() * W * .8 + W * .2, y: Math.random() * H * .4, v: (9 + Math.random() * 6) * dpr, l: 1 });
+      shots = shots.filter(m => m.l > 0);
+      for (const m of shots) {
+        const g = x.createLinearGradient(m.x, m.y, m.x + 120 * dpr, m.y - 50 * dpr);
+        g.addColorStop(0, `rgba(255,255,255,${m.l})`); g.addColorStop(1, 'rgba(167,139,250,0)');
+        x.strokeStyle = g; x.lineWidth = 1.6 * dpr; x.beginPath(); x.moveTo(m.x, m.y); x.lineTo(m.x + 120 * dpr, m.y - 50 * dpr); x.stroke();
+        m.x -= m.v; m.y += m.v * .42; m.l -= .018;
+      }
+      if (!still) requestAnimationFrame(frame);
+    }
+    addEventListener('resize', size); size(); frame();
+  })();
 </script>
 </body>
 </html>
