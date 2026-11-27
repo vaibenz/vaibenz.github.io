@@ -262,27 +262,46 @@
       <div class="sec-head"><h3 id="proj">Projects</h3></div>
       <div class="filters" role="group" aria-label="Filter projects">
         <button type="button" data-f="all" aria-pressed="true">All</button>
-        <button type="button" data-f="quant" aria-pressed="false">Quant &amp; Trading</button>
+        <button type="button" data-f="systems" aria-pressed="false">Systems</button>
+        <button type="button" data-f="fintech" aria-pressed="false">Fintech</button>
         <button type="button" data-f="ai" aria-pressed="false">AI &amp; Data</button>
       </div>
       <div class="projects">
-        <article class="proj" data-cat="quant ai">
-          <h4>AI Commodity Trading Bot</h4>
-          <p>Predicts commodity prices and generates buy and sell signals, with a backtesting framework and a data pipeline for model training and inference.</p>
-          <div class="tags"><span>Python</span><span>ML</span><span>Backtesting</span></div>
-          <a href="https://github.com/vaibenz" target="_blank" rel="noopener">View code ↗</a>
+        <article class="proj" data-cat="systems">
+          <h4>Raft Replicated Key Value Store</h4>
+          <p>Raft from scratch with PreVote, ReadIndex, snapshots and an LSM tree. 13,700 committed writes per second across 5 nodes, verified by deterministic simulation testing over 10,000 seeds and 74,216 crashes.</p>
+          <div class="tags"><span>Java</span><span>Distributed systems</span></div>
+          <a href="https://github.com/vaibenz/raft-kv" target="_blank" rel="noopener">View code ↗</a>
         </article>
-        <article class="proj" data-cat="quant">
-          <h4>Limit Order Book Engine</h4>
-          <p>A matching engine supporting partial fills, cancellations and multiple order types.</p>
-          <div class="tags"><span>Java</span><span>Market microstructure</span></div>
-          <a href="https://github.com/vaibenz" target="_blank" rel="noopener">View code ↗</a>
+        <article class="proj" data-cat="systems">
+          <h4>Event Driven HTTP Server</h4>
+          <p>One edge triggered epoll loop per worker with zero copy sendfile and HTTPS. 138,700 requests per second on 2 vCPUs, hardened against Slowloris and fuzzed on 59M inputs.</p>
+          <div class="tags"><span>C</span><span>Linux</span><span>epoll</span></div>
+          <a href="https://github.com/vaibenz/cserve" target="_blank" rel="noopener">View code ↗</a>
         </article>
-        <article class="proj" data-cat="quant">
-          <h4>Monte Carlo Pricing Engine</h4>
-          <p>A simulation engine for pricing, built on numerical and statistics libraries.</p>
-          <div class="tags"><span>Java</span><span>Simulation</span></div>
-          <a href="https://github.com/vaibenz" target="_blank" rel="noopener">View code ↗</a>
+        <article class="proj" data-cat="systems fintech">
+          <h4>Low Latency Matching Engine</h4>
+          <p>32M+ commands per second at about 80 ns p50. Rebuilt every Nasdaq order book from a full ITCH 5.0 day (368M messages) in 113 s on one core.</p>
+          <div class="tags"><span>C++20</span><span>Nasdaq ITCH</span></div>
+          <a href="https://github.com/vaibenz/matching-engine-cpp" target="_blank" rel="noopener">View code ↗</a>
+        </article>
+        <article class="proj" data-cat="ai">
+          <h4>DocBridge: Enterprise RAG Pipeline</h4>
+          <p>Access controlled document Q&amp;A with OIDC sign in and a LangGraph loop that grades, rewrites or declines. 0.911 MRR on SQuAD 2.0 with zero leaks under prompt injection red teaming.</p>
+          <div class="tags"><span>Python</span><span>LangGraph</span><span>pgvector</span></div>
+          <a href="https://github.com/vaibenz/docbridge" target="_blank" rel="noopener">View code ↗</a>
+        </article>
+        <article class="proj" data-cat="fintech">
+          <h4>TemanUsaha</h4>
+          <p>Bilingual React app scoring Indonesian merchants' loan readiness, built as an extension of my NTU PEAK case with Monee.</p>
+          <div class="tags"><span>React</span><span>NTU PEAK</span></div>
+          <a href="https://github.com/vaibenz/temanusaha-bookkeeping-app" target="_blank" rel="noopener">View code ↗</a>
+        </article>
+        <article class="proj" data-cat="fintech ai">
+          <h4>SME Credit Risk Model</h4>
+          <p>Calibrated LightGBM credit model on 307,511 loan applications (AUC 0.771 vs 0.751 baseline), pricing five risk tiers. Built for my NTU PEAK case with Monee.</p>
+          <div class="tags"><span>Python</span><span>LightGBM</span></div>
+          <a href="https://github.com/vaibenz/sme-credit-risk-model" target="_blank" rel="noopener">View code ↗</a>
         </article>
       </div>
     </section>
@@ -308,7 +327,7 @@
       </ul>
     </section>
 
-    <footer>Last updated October 2026</footer>
+    <footer>Last updated November 2026</footer>
   </main>
 </div>
 
